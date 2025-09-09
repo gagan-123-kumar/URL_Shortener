@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+      <h1 class="text-2xl font-bold text-center text-blue-600 mb-6">
+        🚀 URL Shortener
+      </h1>
+
+      <!-- Form -->
+      <form
+        action="/short"
+        method="POST"
+        class="flex flex-col gap-4"
+      >
+        <label
+          for="longUrl"
+          class="text-gray-700 font-medium"
+          >Enter Long URL:</label
+        >
+        <input
+          type="text"
+          id="longurl"
+          name="longUrl"
+          placeholder="https://example.com"
+          required
+          class="border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <button
+          type="submit"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+        >
+          Shorten
+        </button>
+      </form>
+
+      <!-- Short URL result -->
+      <% if (shortUrl) { %>
+      <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg text-center">
+        <p class="text-gray-800 font-medium">✅ Your Short URL:</p>
+        <a
+          href="<%= shortUrl %>"
+          target="_blank"
+          class="text-blue-600 font-semibold underline break-words"
+          ><%= shortUrl %></a
+        >
+      </div>
+      <% } %>
+    </div>
+  </body>
+</html>
